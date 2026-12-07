@@ -1,0 +1,22 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "courtapi",
+  "displayName": "CourtAPI",
+  "version": "1.0.0",
+  "description": "Your AI docketing assistant for US federal courts, through the hosted CourtAPI MCP server. Find cases, read docket sheets, claims registers, creditors, parties and documents, follow your firm's recent case activity and CourtDrive calendar, and refresh from PACER when you choose to. Sign in with your CourtAPI app credentials when you first connect.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Find the Sbarro bankruptcy and summarize the last ten docket entries.",
+    "Who filed the five largest unsecured claims in that case?",
+    "What's new on our firm's tracked cases this week?"
+  ],
+  "author": {
+    "name": "CourtAPI",
+    "email": "support@courtapi.com",
+    "url": "https://www.courtapi.com"
+  },
+  "homepage": "https://www.courtapi.com",
+  "repository": "https://github.com/courtio/courtapi-plugin",
+  "license": "MIT",
+  "keywords": ["courtapi", "courtapi mcp", "courtapi docket", "courtapi pacer", "courtdrive", "pacer", "bankruptcy", "federal courts"]
+}

@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "courtapi": {
+      "serverUrl": "https://mcp.courtapi.com/mcp"
+    }
+  }
+}
