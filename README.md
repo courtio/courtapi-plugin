@@ -12,11 +12,14 @@ The same package works in several clients:
 |---|---|---|
 | [Agent Plugins](https://agent-plugins.org) clients, including Microsoft Copilot through WIQD | `plugin.json` | `mcp.json` |
 | Grok Build | `.grok-plugin/plugin.json` | `.mcp.json` |
+| Google Antigravity | `.antigravity-plugin/plugin.json` | `mcp_config.json` |
 | Claude Code | `.claude-plugin/plugin.json` | `.mcp.json` |
 
 ## Installation
 
 - **Grok Build:** open `/plugin`, search for **CourtAPI**, and install.
+- **Google Antigravity:** clone this repository and run `agy plugin install ./courtapi-plugin`
+  (once listed, install **CourtAPI** from the Antigravity Marketplace).
 - **Claude Code:** `claude plugin marketplace add courtio/courtapi-plugin`, then
   `claude plugin install courtapi@courtapi`.
 - **Any other MCP client:** add the remote server `https://mcp.courtapi.com/mcp` (Streamable HTTP).
