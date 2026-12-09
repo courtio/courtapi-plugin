@@ -15,7 +15,8 @@ license: MIT
 
 CourtAPI keeps a copy of US federal court records (bankruptcy, district and
 appellate) from PACER. The `courtapi` MCP server bundled with this plugin acts as
-the signed-in CourtAPI app: its reads come from CourtAPI's stored copy, and a few
+the signed-in account: the user connects with their CourtDrive login or with a
+CourtAPI App ID and App Key. Its reads come from CourtAPI's stored copy, and a few
 tools reach PACER live for a fee.
 
 ## Free reads and billable PACER calls
@@ -23,7 +24,8 @@ tools reach PACER live for a fee.
 Most tools read CourtAPI's stored copy. They are instant and free:
 `find_cases`, `get_case`, `get_dockets`, `get_document`, `get_claims`,
 `get_creditors`, `get_parties`, `get_case_activity`, `list_courts`,
-`check_pacer_credentials`, `get_pacer_refresh_status`, `fetch_document_text`.
+`check_pacer_credentials`, `get_pacer_refresh_status`, `fetch_document_text`,
+`get_auth_context`.
 
 These tools cost money, and their titles say so. Each one carries
 `destructiveHint: true` so the client asks before calling it:
@@ -47,8 +49,8 @@ Rules:
    and `refresh_claims_from_pacer` so they fetch only new entries.
 4. Billable PACER calls need stored PACER credentials. If
    `check_pacer_credentials` returns `configured: false`, tell the user to add
-   them on their CourtAPI account settings page. Never ask for a PACER password
-   in chat.
+   them in their CourtAPI account settings or in CourtDrive under Settings >
+   PACER Account. Never ask for a PACER password in chat.
 
 ## Typical flow
 
@@ -78,8 +80,12 @@ Rules:
 ## Firm features
 
 - `get_case_activity` shows new dockets and claims on the firm's tracked cases,
-  for the last 3 days by default (widen with `since_days`). It returns nothing if
-  the CourtAPI app is not linked to a firm.
+  for the last 3 days by default (widen with `since_days`). Pass `scope: "mine"`
+  when the user asks about *their* cases: only the cases they follow. It returns
+  nothing if the connection is not linked to a CourtDrive firm.
+- `get_auth_context` says which account the connection is signed in as (CourtDrive
+  login or App ID, with the CourtDrive email). Use it when the user asks who they
+  are connected as, or when "my cases" results look wrong.
 - `get_calendar_events` reads hearings and deadlines from the linked CourtDrive
   user's calendar. It needs `date_from` and `date_to`, and it needs the AI
   Calendar permission. Keep the date range tight: this tool is billable, and it
